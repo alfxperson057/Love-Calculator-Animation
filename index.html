@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Calculator Animation | @coding.stella</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background layers -->
+  <canvas id="bg"></canvas>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+  <div class="grain"></div>
+  <canvas id="fx"></canvas>
+
+  <main class="card">
+    <!-- Name form -->
+    <section class="screen active" id="formScreen">
+      <h1 class="title">The <em>Love</em><br>Calculator</h1>
+      <p class="subtitle">Two names. One number. Zero science.</p>
+
+      <form id="loveForm" autocomplete="off" novalidate>
+        <label class="field">
+          <span class="field-label">01 &mdash; Your name</span>
+          <span class="input-wrap">
+            <input type="text" id="name1" placeholder="Type a name" maxlength="18">
+            <span class="line"></span>
+          </span>
+        </label>
+
+        <div class="amp"><span>&amp;</span></div>
+
+        <label class="field">
+          <span class="field-label">02 &mdash; Their name</span>
+          <span class="input-wrap">
+            <input type="text" id="name2" placeholder="Type a name" maxlength="18">
+            <span class="line"></span>
+          </span>
+        </label>
+
+        <button type="submit" class="btn">
+          <span>Calculate compatibility</span>
+          <span class="btn-icon">
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Result -->
+    <section class="screen" id="resultScreen">
+      <h2 class="couple" id="couple"></h2>
+
+      <div class="heart-wrap" id="heartWrap">
+        <span class="ring"></span>
+        <span class="ring"></span>
+
+        <svg viewBox="0 0 100 92" aria-hidden="true">
+          <defs>
+            <clipPath id="heartClip">
+              <path d="M50 88 C20 65 2 48 2 27 C2 12 14 2 28 2 C38 2 46 8 50 16 C54 8 62 2 72 2 C86 2 98 12 98 27 C98 48 80 65 50 88 Z"/>
+            </clipPath>
+            <radialGradient id="emptyGrad" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#46112a"/>
+              <stop offset="100%" stop-color="#1c0810"/>
+            </radialGradient>
+            <linearGradient id="liquidGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ff6b9a"/>
+              <stop offset="55%" stop-color="#e11d48"/>
+              <stop offset="100%" stop-color="#8f0f33"/>
+            </linearGradient>
+            <linearGradient id="glossGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fff" stop-opacity="0.7"/>
+              <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="strokeGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffd1df"/>
+              <stop offset="100%" stop-color="#ff4f8b" stop-opacity="0.4"/>
+            </linearGradient>
+          </defs>
+
+          <path fill="url(#emptyGrad)" d="M50 88 C20 65 2 48 2 27 C2 12 14 2 28 2 C38 2 46 8 50 16 C54 8 62 2 72 2 C86 2 98 12 98 27 C98 48 80 65 50 88 Z"/>
+
+          <!-- Liquid + bubbles, clipped to the heart shape -->
+          <g clip-path="url(#heartClip)">
+            <g id="liquid" transform="translate(0 94)">
+              <path class="wave-back" d="M-100 0 Q-75 -6 -50 0 T0 0 T50 0 T100 0 T150 0 T200 0 V120 H-100 Z"/>
+              <path class="wave-front" d="M-100 0 Q-75 -6 -50 0 T0 0 T50 0 T100 0 T150 0 T200 0 V120 H-100 Z"/>
+              <g class="bubbles">
+                <circle cx="22" cy="70" r="1.4" style="--t:3.2s;--d:0s"/>
+                <circle cx="38" cy="78" r="1" style="--t:2.6s;--d:.8s"/>
+                <circle cx="50" cy="74" r="1.8" style="--t:3.8s;--d:1.4s"/>
+                <circle cx="63" cy="80" r="1.1" style="--t:2.9s;--d:.4s"/>
+                <circle cx="76" cy="68" r="1.5" style="--t:3.4s;--d:2s"/>
+                <circle cx="44" cy="84" r=".9" style="--t:2.4s;--d:2.6s"/>
+              </g>
+            </g>
+          </g>
+
+          <ellipse cx="26" cy="20" rx="14" ry="6.5" transform="rotate(-32 26 20)" fill="url(#glossGrad)" opacity="0.55"/>
+          <path class="heart-outline" d="M50 88 C20 65 2 48 2 27 C2 12 14 2 28 2 C38 2 46 8 50 16 C54 8 62 2 72 2 C86 2 98 12 98 27 C98 48 80 65 50 88 Z"/>
+        </svg>
+      </div>
+
+      <div class="score"><span id="percent">0</span><sup>%</sup></div>
+      <p class="verdict" id="verdict"></p>
+      <p class="message reveal" id="message" style="--d:.1s"></p>
+
+      <div class="stats">
+        <div class="stat reveal" style="--d:.25s">
+          <span class="stat-label">Chemistry</span>
+          <span class="track"><span class="fill" id="chemistryBar"></span></span>
+          <span class="stat-value" id="chemistryVal">0</span>
+        </div>
+        <div class="stat reveal" style="--d:.4s">
+          <span class="stat-label">Trust</span>
+          <span class="track"><span class="fill" id="trustBar"></span></span>
+          <span class="stat-value" id="trustVal">0</span>
+        </div>
+        <div class="stat reveal" style="--d:.55s">
+          <span class="stat-label">Passion</span>
+          <span class="track"><span class="fill" id="passionBar"></span></span>
+          <span class="stat-value" id="passionVal">0</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-ghost reveal" id="againBtn" style="--d:.75s">Try another pair</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
